@@ -330,12 +330,6 @@ em { font-style: italic; color: var(--wine); }
 
 /* ---------- pricing ---------- */
 .pricing { background: linear-gradient(var(--paper), var(--cream)); }
-.toggle { position: relative; display: inline-flex; background: #fff; padding: 5px; border-radius: 999px; border: 1px solid var(--line); margin-top: 24px; }
-.toggle button { position: relative; z-index: 1; border: 0; background: transparent; padding: 9px 22px; border-radius: 999px; font: 600 .86rem var(--sans); color: var(--muted); cursor: pointer; transition: color .35s; }
-.toggle button.active { color: var(--cream); }
-.toggle small { font-size: .7rem; color: #2f9e57; margin-left: 4px; font-weight: 700; }
-.toggle button.active small { color: var(--blush); }
-.toggle-ink { position: absolute; top: 5px; bottom: 5px; left: 5px; border-radius: 999px; background: var(--wine); transition: all .5s var(--ease); }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
 .plan { background: #fff; border-radius: 24px; padding: 36px 30px; border: 1px solid var(--line); display: flex; flex-direction: column; position: relative; overflow: hidden; transition: transform .5s var(--ease), box-shadow .5s; }
 .plan:hover { transform: translateY(-6px); box-shadow: var(--shadow); }

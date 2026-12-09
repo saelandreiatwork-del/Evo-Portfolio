@@ -141,19 +141,7 @@ tabs.forEach(tab => tab.addEventListener('click', () => {
   }, 300);
 }));
 
-/* ---------- Pricing toggle ---------- */
-const tInk = $('.toggle-ink'), tBtns = $$('#billing button');
-const moveTInk = b => { tInk.style.width = b.offsetWidth + 'px'; tInk.style.transform = `translateX(${b.offsetLeft - 5}px)`; };
-tBtns.forEach(btn => btn.addEventListener('click', () => {
-  tBtns.forEach(b => b.classList.remove('active'));
-  btn.classList.add('active'); moveTInk(btn);
-  $$('.price span[data-monthly]').forEach(s => {
-    const from = +s.textContent.replace(/,/g, ''), to = +s.dataset[btn.dataset.mode];
-    tween(from, to, 700, v => s.textContent = fmt(v));
-  });
-}));
-
-const placeInks = () => { const a = $('.tab.active'); if (a) moveInk(a); const b = $('#billing .active'); if (b) moveTInk(b); };
+const placeInks = () => { const a = $('.tab.active'); if (a) moveInk(a); };
 addEventListener('resize', placeInks);
 addEventListener('load', placeInks);
 document.fonts && document.fonts.ready.then(placeInks);
