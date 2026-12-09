@@ -66,8 +66,8 @@ const io = new IntersectionObserver(entries => {
 }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 $$('[data-reveal]').forEach(el => io.observe(el));
 
-/* ---------- Scroll: progress bar, nav, app tilt, how-it-works ---------- */
-const nav = $('#nav'), bar = $('#progress'), app = $('#app');
+/* ---------- Scroll: progress bar, nav, how-it-works ---------- */
+const nav = $('#nav'), bar = $('#progress');
 const howSteps = $('#howSteps'), howFill = $('#howFill'), steps = $$('.how-step');
 const sections = $$('section[id]'), links = $$('.nav-links a');
 let lastY = 0, ticking = false;
@@ -78,12 +78,6 @@ function onScroll() {
 
   nav.classList.toggle('hide', y > lastY && y > 400 && !nav.classList.contains('open'));
   lastY = y;
-
-  if (app && !reduce) {
-    const p = Math.min(Math.max(y / (innerHeight * 0.55), 0), 1);
-    app.style.setProperty('--rx', `${22 * (1 - p)}deg`);
-    app.style.setProperty('--sc', 0.92 + 0.08 * p);
-  }
 
   if (howSteps) {
     const r = howSteps.getBoundingClientRect(), mid = innerHeight * 0.55;
@@ -106,61 +100,6 @@ onScroll();
 /* ---------- Mobile menu ---------- */
 $('#menuBtn').addEventListener('click', () => nav.classList.toggle('open'));
 links.forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
-
-/* ---------- Live dashboard ---------- */
-const appDate = $('#appDate');
-if (appDate) appDate.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-const hr = new Date().getHours();
-const greet = $('.app-head h4');
-if (greet) greet.textContent = `Good ${hr < 12 ? 'morning' : hr < 18 ? 'afternoon' : 'evening'}, Alex`;
-
-const activity = [
-  ['✈', 'Flight PR 501 verified against confirmation', 'Travel'],
-  ['✉', 'Drafted reply to partnership proposal', 'Inbox'],
-  ['📅', 'Moved 1:1 to avoid investor call conflict', 'Calendar'],
-  ['✓', 'HMO enrollment submitted for new hire', 'HR'],
-  ['📄', 'Board deck formatted & shared to Drive', 'Docs'],
-  ['🔎', 'Shortlisted 3 hotels near venue', 'Travel'],
-  ['✉', 'Archived 12 newsletters, flagged 2 urgent', 'Inbox'],
-  ['👤', 'Scheduled 2 candidate interviews', 'Hiring'],
-  ['📊', 'Weekly summary report sent', 'Reports'],
-  ['📅', 'Booked dinner reservation for 4 · 7:30 PM', 'Calendar'],
-];
-const feed = $('#feed'), kInbox = $('#kInbox'), sideInbox = $('#sideInbox'), kTasks = $('#kTasks'), kTaskBar = $('#kTaskBar'), kHours = $('#kHours');
-const toast = $('#toast');
-let ai = 0, inbox = 48, tasks = 14, hours = 11.5;
-const bump = el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
-
-function pushActivity(animate = true) {
-  const [ic, text, cat] = activity[ai % activity.length];
-  ai++;
-  const li = document.createElement('li');
-  li.innerHTML = `<span class="fi">${ic}</span><span>${text}</span><small>${cat}</small>`;
-  if (!animate) li.style.animation = 'none';
-  feed.prepend(li);
-  while (feed.children.length > 6) feed.lastChild.remove();
-
-  if (animate) {
-    inbox = Math.max(0, inbox - Math.ceil(Math.random() * 7));
-    tasks = Math.min(24, tasks + 1);
-    hours = +(hours + 0.5).toFixed(1);
-    kInbox.textContent = inbox; sideInbox.textContent = inbox;
-    kTasks.textContent = tasks; kHours.textContent = hours;
-    kTaskBar.style.width = `${(tasks / 24) * 100}%`;
-    [kInbox, kTasks, kHours].forEach(bump);
-    if (inbox === 0) { inbox = 48; }
-    if (ai % 3 === 0) {
-      $('#toastTitle').textContent = text;
-      $('#toastSub').textContent = `Completed by Evolerie · just now`;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2600);
-    }
-  }
-}
-if (feed) {
-  for (let i = 0; i < 4; i++) pushActivity(false);
-  if (!reduce) setInterval(pushActivity, 2800);
-}
 
 /* ---------- Spotlight cards ---------- */
 if (fine) $$('.spot').forEach(c => c.addEventListener('pointermove', e => {
