@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evolerie · Executive Virtual Assistant</title>
+  <meta name="description" content="Evolerie De Guzman, CHRA: a dedicated Executive Virtual Assistant for your calendar, inbox, travel, hiring and HR admin." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%236e1f2b'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-style='italic' font-size='32' fill='%23f3eadf' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="progress-bar" id="progress"></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="logo" aria-label="Evolerie home">
+        <span class="logo-mark">E</span>
+        <span>Evolerie<small>Executive Virtual Assistant</small></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-cta">
+        <span class="status"><span class="live"></span>Available</span>
+        <a href="#contact" class="btn btn-light magnetic">Book a call</a>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="grid-lines"></div></div>
+
+    <div class="container hero-center">
+      <a href="#pricing" class="announce" data-reveal>
+        <span class="announce-tag">New</span>
+        Now booking executive clients for Q1 2027
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+      <h1 class="split">You lead the business.</h1>
+      <h1 class="hero-line2">I'll handle your
+        <span class="rotator" id="rotator" aria-live="polite">
+          <span class="active">calendar.</span><span>inbox.</span><span>travel.</span><span>hiring.</span><span>paperwork.</span>
+        </span>
+      </h1>
+      <p class="hero-lead" data-reveal>I'm Evolerie, a CHRA-certified Executive Virtual Assistant. Think of me as the operating system for your workday: calendar, inbox, travel and HR admin, run by a real person who pays attention to details.</p>
+      <div class="hero-cta" data-reveal>
+        <a href="#contact" class="btn btn-primary magnetic">
+          Book a free discovery call
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#how" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          See how it works
+        </a>
+      </div>
+      <p class="trust" data-reveal><span class="stars">★★★★★</span> No long contracts · NDA-ready · US &amp; EU time zones</p>
+    </div>
+
+    <!-- Product-style dashboard -->
+    <div class="container">
+      <div class="app-stage" id="appStage">
+        <div class="app" id="app">
+          <div class="app-bar">
+            <i></i><i></i><i></i>
+            <div class="app-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>workspace.evolerie.co/today</div>
+            <span class="app-sync"><span class="live"></span>Synced</span>
+          </div>
+          <div class="app-body">
+            <aside class="app-side">
+              <div class="side-logo"><span class="logo-mark sm">E</span>Workspace</div>
+              <nav>
+                <a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>Today</a>
+                <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>Inbox <b id="sideInbox">48</b></a>
+                <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Calendar</a>
+                <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Travel</a>
+                <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/></svg>People</a>
+                <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>Documents</a>
+              </nav>
+              <div class="side-eva">
+                <img src="assets/img/img_1353.jpg" alt="" />
+                <div><b>Evolerie</b><span><span class="live"></span>Working on it</span></div>
+              </div>
+            </aside>
+            <main class="app-main">
+              <div class="app-head">
+                <div><small id="appDate">Monday, December 7</small><h4>Good morning, Alex</h4></div>
+                <span class="app-btn">+ New request</span>
+              </div>
+              <div class="kpis">
+                <div class="kpi"><span>Inbox unread</span><strong id="kInbox">48</strong><em class="down">↓ triaging</em></div>
+                <div class="kpi"><span>Meetings today</span><strong>6</strong><em>2 rescheduled</em></div>
+                <div class="kpi"><span>Tasks done</span><strong id="kTasks">14</strong><div class="mini-bar"><i id="kTaskBar" style="width:58%"></i></div></div>
+                <div class="kpi"><span>Hours saved this week</span><strong id="kHours">11.5</strong><em class="up">↑ 18% vs last week</em></div>
+              </div>
+              <div class="app-grid">
+                <div class="panel">
+                  <div class="panel-h">Today's agenda <span>6 events</span></div>
+                  <ul class="agenda">
+                    <li class="past"><time>8:00</time><span class="bar c"></span>Focus block, no meetings</li>
+                    <li class="now"><time>10:00</time><span class="bar a"></span>Board prep · Zoom <em>Now</em></li>
+                    <li><time>11:30</time><span class="bar b"></span>1:1 with Ops lead</li>
+                    <li><time>1:00</time><span class="bar b"></span>Client lunch · Makati</li>
+                    <li><time>3:00</time><span class="bar a"></span>Investor call (EST)</li>
+                    <li><time>5:00</time><span class="bar c"></span>Inbox wrap-up</li>
+                  </ul>
+                </div>
+                <div class="panel">
+                  <div class="panel-h">Live activity <span class="live-tag"><span class="live"></span>Live</span></div>
+                  <ul class="feed" id="feed"></ul>
+                </div>
+              </div>
+            </main>
+          </div>
+        </div>
+        <div class="toast" id="toast"><span class="t-ic">✓</span><div><b id="toastTitle">Flight PR 501 verified</b><span id="toastSub">Matched with booking confirmation</span></div></div>
+        <div class="hero-chip chip-l"><img src="assets/img/img_1353.jpg" alt="" /><div><b>Your EVA</b><span>Replies in &lt;4 hrs</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOGO / TOOLS ================= -->
+  <section class="logos">
+    <div class="container">
+      <p class="logos-title" data-reveal>Already fluent in the tools your team uses</p>
+    </div>
+    <div class="marquee-wrap">
+      <div class="marquee">
+        <span>Google Workspace</span><span>Microsoft 365</span><span>Excel</span><span>Canva</span><span>Zoom</span><span>Teams</span><span>Gmail</span><span>WhatsApp</span><span>LinkedIn</span><span>Capataz HRIS</span><span>Bandsintown</span><span>Outlook</span>
+        <span>Google Workspace</span><span>Microsoft 365</span><span>Excel</span><span>Canva</span><span>Zoom</span><span>Teams</span><span>Gmail</span><span>WhatsApp</span><span>LinkedIn</span><span>Capataz HRIS</span><span>Bandsintown</span><span>Outlook</span>
+      </div>
+    </div>
+    <div class="container">
+      <div class="stats" data-stagger>
+        <div class="stat" data-reveal><strong data-count="2000" data-suffix="+">0</strong><span>Business letters prepared with mail merge</span></div>
+        <div class="stat" data-reveal><strong data-count="201">0</strong><span>Employee files reviewed &amp; organized</span></div>
+        <div class="stat" data-reveal><strong data-count="5">0</strong><span>Organizations supported</span></div>
+        <div class="stat" data-reveal><strong data-count="100" data-suffix="%">0</strong><span>Bookings verified before travel</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES (BENTO) ================= -->
+  <section id="features" class="features">
+    <div class="container">
+      <div class="section-head center" data-reveal>
+        <span class="eyebrow">Features</span>
+        <h2>Everything you'd expect from software, <em>plus a person</em>.</h2>
+        <p>Each service is a part of your week that I take over completely, with clear reporting and fast turnaround.</p>
+      </div>
+
+      <div class="bento" data-stagger>
+        <!-- Calendar -->
+        <article class="card span-4 spot" data-reveal>
+          <div class="viz viz-cal">
+            <div class="wk">
+              <span></span><b>Mon</b><b>Tue</b><b>Wed</b><b>Thu</b><b>Fri</b>
+              <em>8a</em><i class="blk c" style="--d:0"></i><i class="blk c" style="--d:1"></i><i class="blk c" style="--d:2"></i><i class="blk c" style="--d:3"></i><i class="blk c" style="--d:4"></i>
+              <em>10a</em><i class="blk a" style="--d:2">Board prep</i><i class="blk b" style="--d:3">1:1 Ops</i><i class="blk a" style="--d:4">Investor</i><i class="blk b" style="--d:5">Hiring</i><i class="blk a" style="--d:6">Review</i>
+              <em>1p</em><i class="blk b" style="--d:4">Lunch</i><i></i><i class="blk b" style="--d:6">Vendor</i><i class="blk a" style="--d:7">Offsite</i><i></i>
+              <em>3p</em><i></i><i class="blk a" style="--d:6">Team sync</i><i></i><i class="blk a" style="--d:8">Offsite</i><i class="blk c" style="--d:9">Admin</i>
+            </div>
+            <div class="cal-chip"><span class="live"></span>Rescheduled 2 conflicts automatically</div>
+          </div>
+          <div class="copy">
+            <span class="tag">Calendar &amp; scheduling</span>
+            <h3>A calendar that protects your focus time</h3>
+            <p>Time-zone-aware booking, protected focus blocks, reschedules handled, and an agenda brief in your inbox every morning.</p>
+          </div>
+        </article>
+
+        <!-- Inbox -->
+        <article class="card span-2 spot" data-reveal>
+          <div class="viz viz-inbox">
+            <div class="big-num"><span id="inboxCount" data-from="1248">1,248</span><small>unread</small></div>
+            <div class="labels">
+              <span><i style="background:#a12b2b"></i>Urgent</span>
+              <span><i style="background:#c98a1c"></i>Follow-up</span>
+              <span><i style="background:var(--wine)"></i>FYI</span>
+              <span><i style="background:#2f9e57"></i>Done</span>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="tag">Inbox</span>
+            <h3>Inbox zero, every day</h3>
+            <p>Triaged, labeled and drafted in your voice. You only see what needs your decision.</p>
+          </div>
+        </article>
+
+        <!-- Travel -->
+        <article class="card span-2 spot" data-reveal>
+          <div class="viz viz-travel">
+            <svg viewBox="0 0 300 130" aria-hidden="true">
+              <path id="route" d="M30,100 C90,20 150,20 160,62 S240,110 270,40" fill="none" stroke="var(--taupe)" stroke-width="2" stroke-dasharray="5 6"/>
+              <path class="route-draw" d="M30,100 C90,20 150,20 160,62 S240,110 270,40" fill="none" stroke="var(--wine)" stroke-width="2.5" stroke-linecap="round"/>
+              <g><circle cx="30" cy="100" r="6" fill="var(--wine)"/><text x="30" y="122" text-anchor="middle">MNL</text></g>
+              <g><circle cx="160" cy="62" r="6" fill="var(--wine)"/><text x="160" y="86" text-anchor="middle">SIN</text></g>
+              <g><circle cx="270" cy="40" r="6" fill="var(--wine)"/><text x="270" y="22" text-anchor="middle">LHR</text></g>
+              <g class="plane"><circle r="11" fill="#fff" stroke="var(--wine)" stroke-width="1.5"/><path d="M-5,0 L5,0 M1,-4 L5,0 L1,4" stroke="var(--wine)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#route"/></animateMotion>
+              </g>
+            </svg>
+          </div>
+          <div class="copy">
+            <span class="tag">Travel</span>
+            <h3>Trips planned and checked</h3>
+            <p>Flights, hotels and rental cars compared, booked and checked against every confirmation.</p>
+          </div>
+        </article>
+
+        <!-- HR -->
+        <article class="card span-2 spot" data-reveal>
+          <div class="viz viz-hr">
+            <div class="ring">
+              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="ring-bg"/><circle cx="50" cy="50" r="42" class="ring-fg"/></svg>
+              <div><strong>100%</strong><span>201 files complete</span></div>
+            </div>
+            <ul class="mini-check">
+              <li>Onboarding</li><li>HMO &amp; benefits</li><li>SSS · PhilHealth · Pag-IBIG</li>
+            </ul>
+          </div>
+          <div class="copy">
+            <span class="tag">HR admin · CHRA</span>
+            <h3>People ops, kept in order</h3>
+            <p>Onboarding, offboarding, 201 files and benefits administration.</p>
+          </div>
+        </article>
+
+        <!-- Recruitment -->
+        <article class="card span-2 spot" data-reveal>
+          <div class="viz viz-kanban">
+            <div class="cols">
+              <div class="col"><b>Sourced</b><span class="kc"></span><span class="kc"></span><span class="kc"></span></div>
+              <div class="col"><b>Interview</b><span class="kc"></span><span class="kc"></span></div>
+              <div class="col"><b>Offer</b><span class="kc"></span></div>
+            </div>
+            <span class="kc mover">J. Cruz ★</span>
+          </div>
+          <div class="copy">
+            <span class="tag">Recruitment</span>
+            <h3>From sourcing to shortlist</h3>
+            <p>LinkedIn sourcing, screening, scheduling and reference checks in one live tracker.</p>
+          </div>
+        </article>
+
+        <!-- Documents -->
+        <article class="card span-3 spot" data-reveal>
+          <div class="viz viz-doc">
+            <div class="doc">
+              <div class="doc-h">Q1 Tour Newsletter.docx <span class="pill ok">Ready</span></div>
+              <i style="--w:92%;--d:0"></i><i style="--w:78%;--d:1"></i><i style="--w:85%;--d:2"></i><i style="--w:40%;--d:3"></i>
+              <i style="--w:88%;--d:4"></i><i style="--w:66%;--d:5"></i>
+              <span class="caret"></span>
+            </div>
+          </div>
+          <div class="copy">
+            <span class="tag">Documents</span>
+            <h3>Documents you can send as they are</h3>
+            <p>Newsletters, announcements, business letters at scale with mail merge, and Canva visuals.</p>
+          </div>
+        </article>
+
+        <!-- Reports -->
+        <article class="card span-3 spot" data-reveal>
+          <div class="viz viz-chart">
+            <div class="bars">
+              <i style="--h:38%;--d:0"><span>Jul</span></i><i style="--h:52%;--d:1"><span>Aug</span></i><i style="--h:47%;--d:2"><span>Sep</span></i>
+              <i style="--h:68%;--d:3"><span>Oct</span></i><i style="--h:76%;--d:4"><span>Nov</span></i><i class="hl" style="--h:92%;--d:5"><span>Dec</span></i>
+            </div>
+            <div class="chart-note"><b>+142%</b> tasks completed</div>
+          </div>
+          <div class="copy">
+            <span class="tag">Research &amp; reports</span>
+            <h3>Research and reports you can act on</h3>
+            <p>Online research pulled into clear trackers, spreadsheets and weekly summaries.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="how" id="how">
+    <div class="container how-grid">
+      <div class="how-sticky">
+        <span class="eyebrow light">How it works</span>
+        <h2>Up and running in <em>about two weeks</em></h2>
+        <p>Onboarding works like setting up new software: we configure it once, then it runs every day.</p>
+        <a href="#contact" class="btn btn-light magnetic">Start with a free call</a>
+      </div>
+      <div class="how-steps" id="howSteps">
+        <div class="how-line"><i id="howFill"></i></div>
+        <div class="how-step">
+          <span class="num">01</span>
+          <div><span class="when">Day 1</span><h3>Discovery call</h3><p>A free 30-minute call to map your workload, priorities, and where your time goes.</p></div>
+        </div>
+        <div class="how-step">
+          <span class="num">02</span>
+          <div><span class="when">Day 2–3</span><h3>Your custom plan</h3><p>Your recurring tasks become a support plan with turnaround times, tools and reporting.</p></div>
+        </div>
+        <div class="how-step">
+          <span class="num">03</span>
+          <div><span class="when">Week 1–2</span><h3>Secure onboarding</h3><p>Shared access set up without sharing passwords, SOPs written, and a short ramp-up while I learn how you like things done.</p></div>
+        </div>
+        <div class="how-step">
+          <span class="num">04</span>
+          <div><span class="when">Ongoing</span><h3>Daily support</h3><p>A daily update, a weekly summary, and monthly check-ins to adjust the plan.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PORTFOLIO ================= -->
+  <section class="work" id="work">
+    <div class="container">
+      <div class="section-head center" data-reveal>
+        <span class="eyebrow">Portfolio</span>
+        <h2>Sample work &amp; <em>deliverables</em></h2>
+        <p>Examples of the systems and documents I build. Client names and details are anonymized or illustrative to protect confidentiality.</p>
+      </div>
+
+      <div class="tabs" data-reveal>
+        <span class="tab-ink" id="tabInk"></span>
+        <button class="tab active" data-filter="all">All</button>
+        <button class="tab" data-filter="exec">Executive</button>
+        <button class="tab" data-filter="travel">Travel</button>
+        <button class="tab" data-filter="hr">HR &amp; Hiring</button>
+        <button class="tab" data-filter="docs">Documents</button>
+      </div>
+
+      <div class="work-grid" data-stagger>
+        <article class="case tilt" data-cat="travel" data-reveal>
+          <div class="case-preview">
+            <div class="mock">
+              <div class="mock-top"><i></i><i></i><i></i><em>Tour Itinerary Tracker · Spring Leg</em></div>
+              <table>
+                <tr><th>Date</th><th>City / Venue</th><th>Hotel</th><th>Transport</th><th>Status</th></tr>
+                <tr><td>Mar 04</td><td>Austin · The Parish</td><td>Hotel Van Zandt</td><td>Flight AA1423</td><td><span class="pill ok">Verified</span></td></tr>
+                <tr><td>Mar 06</td><td>Nashville · Exit/In</td><td>Airbnb · 12th Ave</td><td>Rental car</td><td><span class="pill ok">Verified</span></td></tr>
+                <tr><td>Mar 08</td><td>Atlanta · Terminal W.</td><td>B&amp;B Inman Park</td><td>Drive 4h 10m</td><td><span class="pill wait">Pending</span></td></tr>
+                <tr><td>Mar 10</td><td>Chicago · Lincoln Hall</td><td>The Robey</td><td>Train · Amtrak</td><td><span class="pill flag">Conflict</span></td></tr>
+                <tr><td>Mar 12</td><td>Toronto · Horseshoe</td><td>Hotel Ocho</td><td>Flight AC812</td><td><span class="pill ok">Verified</span></td></tr>
+                <tr><td>Mar 14</td><td>Montréal · Casa del P.</td><td>—</td><td>Train · VIA</td><td><span class="pill info">Researching</span></td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="case-body">
+            <div class="case-tags"><span>Travel</span><span>Google Sheets</span><span>Bandsintown</span></div>
+            <h3>Multi-city tour itinerary &amp; booking verification</h3>
+            <p>A master tracker for a touring artist. Every flight, train, hotel and car is checked against its confirmation, and conflicts are flagged before travel day.</p>
+            <div class="case-result"><div><b>24</b>tour dates tracked</div><div><b>0</b>missed bookings</div><div><b>~6 hrs</b>saved weekly</div></div>
+          </div>
+        </article>
+
+        <article class="case tilt" data-cat="exec" data-reveal>
+          <div class="case-preview">
+            <div class="mock">
+              <div class="mock-top"><i></i><i></i><i></i><em>Executive Calendar · Week 49</em></div>
+              <div class="cal">
+                <span></span><span class="h">Mon</span><span class="h">Tue</span><span class="h">Wed</span><span class="h">Thu</span><span class="h">Fri</span>
+                <span class="t">8 AM</span><span class="ev c">Focus block</span><span class="ev c">Focus block</span><span class="ev c">Focus block</span><span class="ev c">Focus block</span><span class="ev c">Focus block</span>
+                <span class="t">10 AM</span><span class="ev a">Board prep · Zoom</span><span class="ev b">1:1 · Ops lead</span><span class="ev a">Investor call (EST)</span><span class="ev b">Hiring panel</span><span class="ev a">Weekly review</span>
+                <span class="t">1 PM</span><span class="ev b">Client lunch</span><span></span><span class="ev b">Vendor demo</span><span class="ev a">Strategy offsite</span><span></span>
+                <span class="t">3 PM</span><span></span><span class="ev a">Team sync</span><span></span><span class="ev a">Strategy offsite</span><span class="ev c">Admin hour</span>
+                <span class="t">5 PM</span><span class="ev c">Inbox wrap-up</span><span class="ev c">Inbox wrap-up</span><span class="ev c">Inbox wrap-up</span><span class="ev c">Inbox wrap-up</span><span class="ev c">Inbox wrap-up</span>
+              </div>
+            </div>
+          </div>
+          <div class="case-body">
+            <div class="case-tags"><span>Executive</span><span>Google Calendar</span></div>
+            <h3>Time-blocked calendar system for a founder</h3>
+            <p>Protected focus blocks, color-coded meeting types, time-zone-aware scheduling and a morning agenda brief, so the week runs to plan.</p>
+            <div class="case-result"><div><b>10 hrs</b>focus time protected</div><div><b>0</b>double-bookings</div></div>
+          </div>
+        </article>
+
+        <article class="case tilt" data-cat="hr" data-reveal>
+          <div class="case-preview">
+            <div class="mock" style="width:82%;margin:0 auto">
+              <div class="mock-top"><i></i><i></i><i></i><em>New Hire Onboarding · M. Santos</em></div>
+              <div class="check">
+                <div class="check-row done"><span class="box on"></span><span>Pre-employment requirements received</span></div>
+                <div class="check-row done"><span class="box on"></span><span>SSS, PhilHealth &amp; Pag-IBIG numbers on file</span></div>
+                <div class="check-row done"><span class="box on"></span><span>201 file created &amp; verified</span></div>
+                <div class="check-row done"><span class="box on"></span><span>HMO enrollment submitted</span></div>
+                <div class="check-row"><span class="box"></span><span>Orientation scheduled · Mon 9:00 AM</span></div>
+                <div class="check-row"><span class="box"></span><span>Welcome kit &amp; system access</span></div>
+                <div style="display:flex;justify-content:space-between;font-weight:700;margin-top:6px"><span>Progress</span><span style="color:var(--wine)">67%</span></div>
+                <div class="progress"><i style="width:67%"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="case-body">
+            <div class="case-tags"><span>HR admin</span><span>Excel</span><span>HRIS</span></div>
+            <h3>End-to-end onboarding &amp; 201-file workflow</h3>
+            <p>A repeatable checklist and tracker that covers a new hire from pre-employment requirements to orientation, including benefits and HMO enrollment.</p>
+            <div class="case-result"><div><b>100%</b>complete 201 files</div><div><b>3 days</b>faster onboarding</div></div>
+          </div>
+        </article>
+
+        <article class="case tilt" data-cat="docs" data-reveal>
+          <div class="case-preview">
+            <div class="mock news">
+              <div class="news-hero">On Tour This Spring ✦</div>
+              <div class="news-body">
+                <div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div>
+                <div class="date-row"><b>MAR 04</b><span>Austin, TX · The Parish</span></div>
+                <div class="date-row"><b>MAR 06</b><span>Nashville, TN · Exit/In</span></div>
+                <div class="date-row"><b>MAR 10</b><span>Chicago, IL · Lincoln Hall</span></div>
+                <div class="date-row"><b>MAR 12</b><span>Toronto, ON · Horseshoe Tavern</span></div>
+                <div style="margin-top:10px;text-align:center"><span class="pill info" style="padding:6px 14px">Get tickets →</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="case-body">
+            <div class="case-tags"><span>Documents</span><span>Canva</span><span>Email</span></div>
+            <h3>Tour announcement newsletter</h3>
+            <p>A fan newsletter announcing upcoming dates. Every venue detail is verified against official sources, and the layout is ready to send.</p>
+            <div class="case-result"><div><b>12</b>issues prepared</div><div><b>100%</b>venue details verified</div></div>
+          </div>
+        </article>
+
+        <article class="case tilt" data-cat="exec" data-reveal>
+          <div class="case-preview">
+            <div class="mock">
+              <div class="mock-top"><i></i><i></i><i></i><em>Inbox · Triage Board</em></div>
+              <div class="inbox-row"><span class="lb" style="background:#a12b2b"></span><div><b>Contract renewal: signature needed</b><span>Action today · drafted reply ready</span></div><span class="pill flag">Urgent</span></div>
+              <div class="inbox-row"><span class="lb" style="background:#a2690a"></span><div><b>Re: Q1 partnership proposal</b><span>Awaiting your input · follow up Thu</span></div><span class="pill wait">Follow-up</span></div>
+              <div class="inbox-row"><span class="lb" style="background:var(--wine)"></span><div><b>Speaking invite, Manila Biz Summit</b><span>Calendar hold placed</span></div><span class="pill info">FYI</span></div>
+              <div class="inbox-row"><span class="lb" style="background:#23784a"></span><div><b>Invoice #4471 paid</b><span>Filed to Finance/2026</span></div><span class="pill ok">Done</span></div>
+              <div class="inbox-row"><span class="lb" style="background:#23784a"></span><div><b>Flight confirmation PR 102</b><span>Added to itinerary</span></div><span class="pill ok">Done</span></div>
+            </div>
+          </div>
+          <div class="case-body">
+            <div class="case-tags"><span>Executive</span><span>Gmail</span><span>Outlook</span></div>
+            <h3>Inbox triage &amp; follow-up system</h3>
+            <p>Labels, priorities and follow-up reminders that turned an overflowing inbox into a short daily summary, with replies already drafted.</p>
+            <div class="case-result"><div><b>1,200 → 0</b>unread backlog</div><div><b>&lt;4 hrs</b>response time</div></div>
+          </div>
+        </article>
+
+        <article class="case tilt" data-cat="hr" data-reveal>
+          <div class="case-preview">
+            <div class="mock">
+              <div class="mock-top"><i></i><i></i><i></i><em>Candidate Pipeline · Ops Associate</em></div>
+              <table>
+                <tr><th>Candidate</th><th>Source</th><th>Stage</th><th>Interview</th><th>Ref. check</th></tr>
+                <tr><td>A. Reyes</td><td>LinkedIn</td><td><span class="pill ok">Offer</span></td><td>Done</td><td><span class="pill ok">Cleared</span></td></tr>
+                <tr><td>J. Cruz</td><td>Referral</td><td><span class="pill info">Final</span></td><td>Nov 28</td><td><span class="pill wait">In progress</span></td></tr>
+                <tr><td>K. Lim</td><td>LinkedIn</td><td><span class="pill info">2nd round</span></td><td>Nov 26</td><td>—</td></tr>
+                <tr><td>P. Garcia</td><td>JobStreet</td><td><span class="pill wait">Screening</span></td><td>Nov 25</td><td>—</td></tr>
+                <tr><td>R. Bautista</td><td>LinkedIn</td><td><span class="pill flag">Declined</span></td><td>—</td><td>—</td></tr>
+                <tr><td>M. Tan</td><td>Indeed</td><td><span class="pill wait">Screening</span></td><td>Nov 27</td><td>—</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="case-body">
+            <div class="case-tags"><span>Recruitment</span><span>LinkedIn</span><span>Google Sheets</span></div>
+            <h3>Candidate sourcing &amp; pipeline tracker</h3>
+            <p>Sourcing, screening, interview scheduling and reference checks for a startup agency, all in one live tracker.</p>
+            <div class="case-result"><div><b>60+</b>profiles sourced</div><div><b>2 wks</b>time-to-shortlist</div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="orbit" data-reveal aria-hidden="true">
+        <div class="oring r1">
+          <span class="ob" style="--a:0deg"><i>Gmail</i></span>
+          <span class="ob" style="--a:90deg"><i>Excel</i></span>
+          <span class="ob" style="--a:180deg"><i>Canva</i></span>
+          <span class="ob" style="--a:270deg"><i>Zoom</i></span>
+        </div>
+        <div class="oring r2">
+          <span class="ob" style="--a:45deg"><i>Sheets</i></span>
+          <span class="ob" style="--a:135deg"><i>Teams</i></span>
+          <span class="ob" style="--a:225deg"><i>WhatsApp</i></span>
+          <span class="ob" style="--a:315deg"><i>LinkedIn</i></span>
+        </div>
+        <div class="orbit-photo"><img src="assets/img/img_4224.jpg" alt="" /></div>
+        <div class="orbit-badge"><b>Magna Cum Laude</b><span>PUP Manila · 2024</span></div>
+      </div>
+
+      <div class="about-copy">
+        <span class="eyebrow" data-reveal>Meet Evolerie</span>
+        <h2 data-reveal>The person behind <em>the system</em>.</h2>
+        <p data-reveal>Hi! I'm Evolerie S. De Guzman, an administrative and HR professional based in Makati City, Philippines. I've supported an international touring artist, an underwriting department, a startup agency and an HR team. In every role my job was to keep things organized so the people I supported didn't have to.</p>
+        <p data-reveal>I've audited tour itineraries across countries, prepared about 2,000 letters through mail merge, and kept hundreds of confidential employee records in order. Clients rely on me for accuracy, confidentiality and catching problems early.</p>
+        <div class="creds" data-stagger>
+          <div class="cred" data-reveal><b>CHRA Certified</b><span>HREAP · June 2024</span></div>
+          <div class="cred" data-reveal><b>BSBA, HR Management</b><span>PUP Manila · Magna Cum Laude</span></div>
+          <div class="cred" data-reveal><b>International clients</b><span>US/EU time zones welcome</span></div>
+          <div class="cred" data-reveal><b>Confidential by default</b><span>NDA-ready</span></div>
+        </div>
+        <a href="assets/Evolerie-De-Guzman-Resume.pdf" class="btn btn-primary magnetic" target="_blank" rel="noopener" data-reveal>
+          Download résumé
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHANGELOG (EXPERIENCE) ================= -->
+  <section class="changelog" id="changelog">
+    <div class="container">
+      <div class="section-head center" data-reveal>
+        <span class="eyebrow">Changelog</span>
+        <h2>Career <em>release notes</em></h2>
+        <p>Each role added new skills. Here's the version history.</p>
+      </div>
+      <div class="log">
+        <div class="log-item" data-reveal>
+          <div class="log-meta"><span class="ver">v5.0</span><time>Jul 2025 – Sep 2026</time></div>
+          <div class="log-card">
+            <div class="log-tags"><span class="t-new">New</span><span class="t-imp">Improved</span></div>
+            <h3>Human Resource Associate · Aldiz, Inc.</h3>
+            <ul><li>Shipped onboarding &amp; offboarding workflows, plus confidential 201 file management</li><li>Added HMO, life insurance and SSS/Pag-IBIG/PhilHealth administration</li><li>Improved employee engagement events and internal communications</li></ul>
+          </div>
+        </div>
+        <div class="log-item" data-reveal>
+          <div class="log-meta"><span class="ver">v4.1</span><time>Aug – Oct 2025</time></div>
+          <div class="log-card">
+            <div class="log-tags"><span class="t-new">New</span></div>
+            <h3>HR Recruitment Support · Outropro (project)</h3>
+            <ul><li>Added LinkedIn candidate sourcing, screening and interview scheduling</li><li>Added reference checks, candidate trackers and Canva recruitment graphics</li></ul>
+          </div>
+        </div>
+        <div class="log-item" data-reveal>
+          <div class="log-meta"><span class="ver">v4.0</span><time>Feb – Nov 2025</time></div>
+          <div class="log-card">
+            <div class="log-tags"><span class="t-new">New</span><span class="t-glob">International</span></div>
+            <h3>Part-Time Virtual Assistant · Touring Artist</h3>
+            <ul><li>Shipped tour schedule tracking via Bandsintown and fan newsletters</li><li>Added travel research, booking verification and itinerary audits</li><li>Client communication over Gmail &amp; WhatsApp</li></ul>
+          </div>
+        </div>
+        <div class="log-item" data-reveal>
+          <div class="log-meta"><span class="ver">v3.0</span><time>Nov 2024 – Jul 2025</time></div>
+          <div class="log-card">
+            <div class="log-tags"><span class="t-imp">Improved</span><span class="t-perf">Scale</span></div>
+            <h3>Administrative Assistant · BFS, Inc. Underwriting</h3>
+            <ul><li>Scaled correspondence: about 2,000 letters with Excel + Word mail merge</li><li>Kept databases and reports up to date and followed up on KYC requirements with Legal and POD</li></ul>
+          </div>
+        </div>
+        <div class="log-item" data-reveal>
+          <div class="log-meta"><span class="ver">v2.0</span><time>Jun 2024</time></div>
+          <div class="log-card">
+            <div class="log-tags"><span class="t-new">Certified</span></div>
+            <h3>CHRA · BSBA HRM, Magna Cum Laude</h3>
+            <ul><li>Certified Human Resource Associate (HREAP)</li><li>Graduated Magna Cum Laude, Polytechnic University of the Philippines</li></ul>
+          </div>
+        </div>
+        <div class="log-item" data-reveal>
+          <div class="log-meta"><span class="ver">v1.0</span><time>Feb – Jun 2024</time></div>
+          <div class="log-card">
+            <div class="log-tags"><span class="t-new">Initial release</span></div>
+            <h3>Human Resources Intern · Infinit-O</h3>
+            <ul><li>Reviewed and organized about 201 employee files and maintained HMO data</li><li>Ran initial interviews and reference checks, and drafted an HR policy calendar</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-head center" data-reveal>
+        <span class="eyebrow">Pricing</span>
+        <h2>Simple, flexible <em>plans</em></h2>
+        <p>Monthly hours you can use across any service. Upgrade, downgrade or pause anytime.</p>
+        <div class="toggle" id="billing">
+          <span class="toggle-ink"></span>
+          <button class="active" data-mode="monthly">Monthly</button>
+          <button data-mode="quarterly">Quarterly <small>−10%</small></button>
+        </div>
+      </div>
+      <div class="plans" data-stagger>
+        <div class="plan spot" data-reveal>
+          <h3>Essentials</h3>
+          <p class="sub">For solopreneurs who need a reliable extra pair of hands.</p>
+          <div class="price">$<span data-monthly="480" data-quarterly="432">480</span><small>/month</small></div>
+          <p class="hrs">40 hours · ~10 hrs/week</p>
+          <ul><li>Inbox &amp; calendar management</li><li>Document prep &amp; data entry</li><li>Online research</li><li>Weekly email update</li><li>Response within 1 business day</li></ul>
+          <a href="#contact" class="btn btn-ghost">Get started</a>
+        </div>
+        <div class="plan featured" data-reveal>
+          <span class="tag">Most popular</span>
+          <h3>Executive</h3>
+          <p class="sub">For executives and founders who want everything handled.</p>
+          <div class="price">$<span data-monthly="900" data-quarterly="810">900</span><small>/month</small></div>
+          <p class="hrs">80 hours · ~20 hrs/week</p>
+          <ul><li>Everything in Essentials</li><li>Travel planning &amp; booking verification</li><li>Daily agenda briefs</li><li>Newsletter &amp; correspondence drafting</li><li>Same-day response (PH/US overlap)</li></ul>
+          <a href="#contact" class="btn btn-light magnetic">Book a discovery call</a>
+        </div>
+        <div class="plan spot" data-reveal>
+          <h3>Dedicated</h3>
+          <p class="sub">A full-time right hand for executives &amp; small teams.</p>
+          <div class="price">$<span data-monthly="1650" data-quarterly="1485">1,650</span><small>/month</small></div>
+          <p class="hrs">160 hours · full-time</p>
+          <ul><li>Everything in Executive</li><li>HR admin &amp; onboarding support</li><li>Recruitment coordination</li><li>SOP documentation</li><li>Priority Slack/WhatsApp access</li></ul>
+          <a href="#contact" class="btn btn-ghost">Let's talk</a>
+        </div>
+      </div>
+      <p class="price-note" data-reveal>Need a one-off project, such as a trip, a hiring sprint or a records clean-up? Project rates start at <b>$15/hour</b>.</p>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <!-- NOTE: Sample testimonials. Replace with real client quotes (with permission) before publishing. -->
+  <section class="wall">
+    <div class="container">
+      <div class="section-head center" data-reveal>
+        <span class="eyebrow">Kind words</span>
+        <h2>What it's like <em>working with me</em></h2>
+      </div>
+      <div class="wall-cols" data-reveal>
+        <div class="wall-col" style="--dur:38s">
+          <div class="wall-track">
+            <figure class="q"><p>“She found errors in our tour itinerary that would have cost us a missed show. Careful, quick, and always keeps us posted.”</p><figcaption><span class="av">TM</span><b>Tour Manager</b><small>Touring artist</small></figcaption></figure>
+            <figure class="q"><p>“I stopped opening my inbox before 10 AM. Everything that matters is already summarized.”</p><figcaption><span class="av">FO</span><b>Founder</b><small>E-commerce brand</small></figcaption></figure>
+            <figure class="q"><p>“Organized, discreet, and fast. Exactly what you want handling confidential files.”</p><figcaption><span class="av">OD</span><b>Operations Director</b><small>Financial services</small></figcaption></figure>
+          </div>
+        </div>
+        <div class="wall-col" style="--dur:46s">
+          <div class="wall-track">
+            <figure class="q"><p>“Our onboarding used to be a pile of spreadsheets. She turned it into a system that runs on its own.”</p><figcaption><span class="av">HR</span><b>HR Manager</b><small>Philippine company</small></figcaption></figure>
+            <figure class="q"><p>“Every trip arrives with an itinerary where every booking has already been checked. I don't double-check anymore.”</p><figcaption><span class="av">CE</span><b>CEO</b><small>Consulting firm</small></figcaption></figure>
+            <figure class="q"><p>“The weekly summary alone is worth it. I always know where things stand.”</p><figcaption><span class="av">MD</span><b>Managing Director</b><small>Agency</small></figcaption></figure>
+          </div>
+        </div>
+        <div class="wall-col" style="--dur:42s">
+          <div class="wall-track">
+            <figure class="q"><p>“She sourced and scheduled our whole shortlist in two weeks. Candidates noticed how organized she was.”</p><figcaption><span class="av">CF</span><b>Co-Founder</b><small>Recruitment startup</small></figcaption></figure>
+            <figure class="q"><p>“Clear communication across time zones. Follow-ups never slip.”</p><figcaption><span class="av">PM</span><b>Program Manager</b><small>US-based team</small></figcaption></figure>
+            <figure class="q"><p>“Her newsletters went out on time every month, and the details were always right.”</p><figcaption><span class="av">AR</span><b>Artist Rep</b><small>Music industry</small></figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="faq" id="faq">
+    <div class="container faq-wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions, <em>answered</em></h2>
+        <p>Have a different question? Send me a message and I'll reply within one business day.</p>
+        <a href="#contact" class="btn btn-primary magnetic" style="margin-top:24px">Ask me anything</a>
+      </div>
+      <div class="acc" data-stagger>
+        <div class="acc-item open" data-reveal><button class="acc-q">What time zones do you work in?<i></i></button><div class="acc-a"><div><p>I'm based in Manila (GMT+8) and work with clients in North America, Europe and Australia. I schedule my hours to overlap with your business day.</p></div></div></div>
+        <div class="acc-item" data-reveal><button class="acc-q">How do you keep my information secure?<i></i></button><div class="acc-a"><div><p>I'm happy to sign an NDA. I use password managers and shared access rather than shared passwords, and I follow the confidentiality practices I learned handling 201 files and KYC records.</p></div></div></div>
+        <div class="acc-item" data-reveal><button class="acc-q">What if I don't use all my hours?<i></i></button><div class="acc-a"><div><p>Up to 10% of unused hours roll over to the next month. You'll get an hours report every week, so you always know where your time went.</p></div></div></div>
+        <div class="acc-item" data-reveal><button class="acc-q">Can you work with my existing tools?<i></i></button><div class="acc-a"><div><p>Yes. I'm fluent in Google Workspace, Microsoft 365, Zoom, Teams, WhatsApp and Canva, and I pick up new platforms quickly.</p></div></div></div>
+        <div class="acc-item" data-reveal><button class="acc-q">How quickly can we start?<i></i></button><div class="acc-a"><div><p>Usually within a week of our discovery call. Onboarding takes about two weeks while I learn your preferences and document your workflows.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-card" data-reveal>
+        <div class="contact-info">
+          <div class="mesh" aria-hidden="true"></div>
+          <img class="contact-photo" src="assets/img/img_7846.jpg" alt="Evolerie smiling" />
+          <span class="eyebrow light">Let's work together</span>
+          <h2>Ready to get your <em>time back</em>?</h2>
+          <p>Tell me a little about what you need. I'll reply within one business day with a time for a free 30-minute discovery call.</p>
+          <ul class="contact-list">
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg></span><div><small>Email</small><a href="mailto:evosdeguzman@gmail.com">evosdeguzman@gmail.com</a></div></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><small>Based in</small>Makati City, Philippines · GMT+8</div></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div><small>Availability</small>Mon – Fri · flexible US/EU overlap</div></li>
+          </ul>
+        </div>
+        <form id="contactForm">
+          <div class="row2">
+            <label>Your name<input name="name" required placeholder="Jane Smith" /></label>
+            <label>Email<input type="email" name="email" required placeholder="jane@company.com" /></label>
+          </div>
+          <span class="flabel">I need help with</span>
+          <div class="chips">
+            <label><input type="checkbox" name="need" value="Calendar" /><span>Calendar</span></label>
+            <label><input type="checkbox" name="need" value="Inbox" /><span>Inbox</span></label>
+            <label><input type="checkbox" name="need" value="Travel" /><span>Travel</span></label>
+            <label><input type="checkbox" name="need" value="HR admin" /><span>HR admin</span></label>
+            <label><input type="checkbox" name="need" value="Recruitment" /><span>Recruitment</span></label>
+            <label><input type="checkbox" name="need" value="Documents" /><span>Documents</span></label>
+          </div>
+          <label>Plan I'm interested in
+            <select name="plan"><option>Not sure yet</option><option>Essentials · 40 hrs</option><option>Executive · 80 hrs</option><option>Dedicated · 160 hrs</option><option>One-off project</option></select>
+          </label>
+          <label>Tell me about your workload<textarea name="message" placeholder="I'm a founder juggling..."></textarea></label>
+          <button class="btn btn-primary" type="submit" style="justify-content:center">
+            Send message
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+          <div class="form-ok" id="formOk">Your email app should open with the message filled in. Send it there and I'll reply soon. 💌</div>
+          <p class="form-note">Your details are used only to reply to you.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container">
+      <div class="foot-top">
+        <div>
+          <a href="#top" class="logo"><span class="logo-mark">E</span><span>Evolerie<small>Executive Virtual Assistant</small></span></a>
+          <p style="margin-top:14px">Executive, administrative and HR support for founders and executives worldwide, delivered from Manila.</p>
+        </div>
+        <nav class="foot-links"><a href="#features">Features</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
+      </div>
+      <!-- Social bar (sample handles: update with real accounts) -->
+      <div class="social-bar">
+        <a href="#top" class="home" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg></a>
+        <div class="socials">
+          <a href="#" target="_blank" rel="noopener"><b>Evolerie De Guzman</b><span>LinkedIn</span></a>
+          <a href="#" target="_blank" rel="noopener"><b>Evolerie De Guzman</b><span>Facebook Account</span></a>
+          <a href="#" target="_blank" rel="noopener"><b>evolerie.va</b><span>Instagram Account</span></a>
+          <a href="#" target="_blank" rel="noopener"><b>evoleriesupport</b><span>TikTok Account</span></a>
+        </div>
+        <button class="up" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      </div>
+      <p class="copyright">© <span id="yr">2026</span> Evolerie S. De Guzman, CHRA · All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
